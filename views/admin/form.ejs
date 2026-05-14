@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= veiculo?'Editar':'Novo' %> Veículo - Meta Veículos</title>
+<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+<header class="admin-header">
+  <a href="/admin" class="logo">META <span>VEÍCULOS</span> <small>Admin</small></a>
+  <nav class="admin-nav"><a href="/admin">← Dashboard</a><a href="/admin/logout">Sair</a></nav>
+</header>
+<div class="admin-container">
+  <h2><%= veiculo?'Editar Veículo':'Novo Veículo' %></h2>
+  <% if(erro){ %><div class="alert-erro"><%= erro %></div><% } %>
+  <form method="POST" action="<%= veiculo?'/admin/editar/'+veiculo.id:'/admin/novo' %>" enctype="multipart/form-data" class="vehicle-form">
+    <div class="form-row">
+      <div class="field"><label>Marca *</label><input type="text" name="marca" required value="<%= veiculo?veiculo.marca:'' %>"></div>
+      <div class="field"><label>Modelo *</label><input type="text" name="modelo" required value="<%= veiculo?veiculo.modelo:'' %>"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Ano *</label><input type="number" name="ano" required value="<%= veiculo?veiculo.ano:2024 %>"></div>
+      <div class="field"><label>Preço (R$) *</label><input type="text" name="preco" required value="<%= veiculo?veiculo.preco:'' %>"></div>
+      <div class="field"><label>Quilometragem</label><input type="number" name="km" value="<%= veiculo?veiculo.km:0 %>"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Combustível</label>
+        <select name="combustivel">
+          <% ['Flex','Gasolina','Etanol','Diesel','Elétrico','Híbrido'].forEach(c=>{ %>
+          <option value="<%= c %>" <%= veiculo&&veiculo.combustivel===c?'selected':'' %>><%= c %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field"><label>Câmbio</label>
+        <select name="cambio">
+          <% ['Manual','Automatico','CVT'].forEach(c=>{ %>
+          <option value="<%= c %>" <%= veiculo&&veiculo.cambio===c?'selected':'' %>><%= c %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field"><label>Portas</label>
+        <select name="portas">
+          <option value="2" <%= veiculo&&veiculo.portas==2?'selected':'' %>>2 portas</option>
+          <option value="4" <%= !veiculo||veiculo.portas==4?'selected':'' %>>4 portas</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Cor</label><input type="text" name="cor" value="<%= veiculo?veiculo.cor:'' %>"></div>
+    <div class="field"><label>Descrição</label><textarea name="descricao" rows="4"><%= veiculo?veiculo.descricao:'' %></textarea></div>
+    <% if(veiculo&&veiculo.fotos.length>0){ %>
+    <div class="field"><label>Fotos atuais</label>
+      <div class="fotos-atuais">
+        <% veiculo.fotos.forEach(foto=>{ %>
+        <div class="foto-item">
+          <img src="<%= foto %>" alt="">
+          <label><input type="checkbox" name="fotos_existentes" value="<%= foto %>" checked> Manter</label>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+    <div class="field"><label>Adicionar fotos (até 10)</label><input type="file" name="fotos" multiple accept="image/*"></div>
+    <div class="field checkbox-field"><label><input type="checkbox" name="destaque" <%= veiculo&&veiculo.destaque?'checked':'' %>> Destacar</label></div>
+    <% if(veiculo){ %>
+    <div class="field checkbox-field"><label><input type="checkbox" name="vendido" <%= veiculo.vendido?'checked':'' %>> Marcar como vendido</label></div>
+    <% } %>
+    <div class="form-actions">
+      <a href="/admin" class="btn-secondary">Cancelar</a>
+      <button type="submit" class="btn-primary"><%= veiculo?'Salvar':'Cadastrar' %></button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

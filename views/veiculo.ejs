@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= veiculo.marca %> <%= veiculo.modelo %> - Meta Veículos</title>
+<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header scrolled">
+  <div class="container">
+    <a href="/" class="logo">META <span>VEÍCULOS</span></a>
+    <nav class="nav" id="nav">
+      <a href="/">Início</a>
+      <a href="/#estoque">Estoque</a>
+      <a href="/#financiamento">Financiamento</a>
+      <a href="https://wa.me/5527999538087" target="_blank" class="nav-cta">WhatsApp</a>
+    </nav>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<section class="detail-page">
+  <div class="container">
+    <a href="/" class="back-link">← Voltar ao catálogo</a>
+    <div class="detail-grid">
+      <div class="gallery">
+        <% if(veiculo.fotos.length>0){ %>
+        <div class="gallery-main"><img id="main-photo" src="<%= veiculo.fotos[0] %>" alt="<%= veiculo.modelo %>"></div>
+        <% if(veiculo.fotos.length>1){ %>
+        <div class="gallery-thumbs">
+          <% veiculo.fotos.forEach((foto,i)=>{ %>
+          <img src="<%= foto %>" class="thumb <%= i===0?'active':'' %>" onclick="changePhoto(this,'<%= foto %>')">
+          <% }) %>
+        </div>
+        <% } %>
+        <% }else{ %>
+        <div class="no-photo-detail">📷 Sem fotos</div>
+        <% } %>
+      </div>
+      <div class="detail-info">
+        <% if(veiculo.destaque){%><span class="badge-destaque">★ Destaque</span><%}%>
+        <div class="detail-brand"><%= veiculo.marca %></div>
+        <h1><%= veiculo.modelo %></h1>
+        <div class="detail-price">R$ <%= veiculo.preco.toLocaleString('pt-BR',{minimumFractionDigits:0}) %></div>
+        <div class="specs-grid">
+          <div class="spec"><span>Ano</span><strong><%= veiculo.ano %></strong></div>
+          <div class="spec"><span>Quilometragem</span><strong><%= veiculo.km.toLocaleString('pt-BR') %> km</strong></div>
+          <div class="spec"><span>Combustível</span><strong><%= veiculo.combustivel %></strong></div>
+          <div class="spec"><span>Câmbio</span><strong><%= veiculo.cambio %></strong></div>
+          <div class="spec"><span>Cor</span><strong><%= veiculo.cor||'—' %></strong></div>
+          <div class="spec"><span>Portas</span><strong><%= veiculo.portas %></strong></div>
+        </div>
+        <% if(veiculo.descricao){ %>
+        <div class="detail-desc"><h3>Descrição</h3><p><%= veiculo.descricao %></p></div>
+        <% } %>
+
+        <div class="financiamento-box" style="margin-bottom:1rem">
+          <h3>Simular Financiamento</h3>
+          <div class="fin-row">
+            <div class="field"><label>Entrada (R$)</label><input type="number" id="finEntrada" value="<%= Math.round(veiculo.preco*0.2) %>" oninput="calcFin()"></div>
+            <div class="field"><label>Prazo</label>
+              <select id="finPrazo" onchange="calcFin()">
+                <option value="12">12x</option>
+                <option value="24">24x</option>
+                <option value="36" selected>36x</option>
+                <option value="48">48x</option>
+                <option value="60">60x</option>
+              </select>
+            </div>
+          </div>
+          <div class="fin-result">
+            <span>Parcela estimada</span>
+            <strong id="finResultado">—</strong>
+            <span style="font-size:.7rem;margin-top:.2rem">*Taxa de 1,49% a.m. Sujeito a análise.</span>
+          </div>
+        </div>
+
+        <a href="https://wa.me/<%= whatsapp %>?text=Olá! Tenho interesse no <%= veiculo.marca %> <%= veiculo.modelo %> <%= veiculo.ano %>. Ainda disponível?" target="_blank" class="btn-whatsapp-big">💬 Tenho Interesse — Falar no WhatsApp</a>
+        <a href="/" class="btn-secondary" style="display:block;text-align:center;margin-top:.5rem">← Ver outros veículos</a>
+      </div>
+    </div>
+
+    <% if(relacionados.length>0){ %>
+    <div class="related">
+      <h2>Outros <span><%= veiculo.marca %></span></h2>
+      <div class="grid">
+        <% relacionados.forEach(v=>{ %>
+        <% let fotos=[]; try{fotos=JSON.parse(v.fotos||'[]')}catch(e){} %>
+        <a href="/veiculo/<%= v.id %>" class="card">
+          <div class="card-img" style="background-image:url('<%= fotos[0]||'' %>');background-color:#1a1a1a"></div>
+          <div class="card-body">
+            <div class="card-brand"><%= v.marca %></div>
+            <h3><%= v.modelo %> <%= v.ano %></h3>
+            <div class="card-specs">
+              <span>📅 <%= v.ano %></span>
+              <span>🛣️ <%= v.km.toLocaleString('pt-BR') %> km</span>
+            </div>
+            <div class="card-footer">
+              <div class="card-price">R$ <%= v.preco.toLocaleString('pt-BR',{minimumFractionDigits:0}) %></div>
+              <div class="card-btn">Ver mais</div>
+            </div>
+          </div>
+        </a>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<a href="https://wa.me/<%= whatsapp %>" class="whatsapp-float" target="_blank">💬</a>
+
+<script>
+function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
+function changePhoto(thumb,src){
+  document.getElementById('main-photo').src=src;
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+const PRECO=<%= veiculo.preco %>;
+function calcFin(){
+  const entrada=parseFloat(document.getElementById('finEntrada').value)||0;
+  const prazo=parseInt(document.getElementById('finPrazo').value)||36;
+  const taxa=0.0149;
+  const financiado=PRECO-entrada;
+  if(financiado<=0){document.getElementById('finResultado').textContent='R$ 0';return;}
+  const parcela=financiado*(taxa*Math.pow(1+taxa,prazo))/(Math.pow(1+taxa,prazo)-1);
+  document.getElementById('finResultado').textContent='R$ '+parcela.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
+}
+calcFin();
+</script>
+</body>
+</html>

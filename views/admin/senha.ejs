@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alterar Senha - Meta Veículos</title>
+<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+<header class="admin-header">
+  <a href="/admin" class="logo">META <span>VEÍCULOS</span> <small>Admin</small></a>
+  <nav class="admin-nav"><a href="/admin">← Dashboard</a></nav>
+</header>
+<div class="admin-container" style="max-width:480px">
+  <h2>Alterar Senha</h2>
+  <% if(msg){ %><div class="alert-ok"><%= msg %></div><% } %>
+  <% if(erro){ %><div class="alert-erro"><%= erro %></div><% } %>
+  <form method="POST" action="/admin/senha">
+    <div class="field"><label>Senha atual</label><input type="password" name="senha_atual" required></div>
+    <div class="field"><label>Nova senha</label><input type="password" name="nova_senha" required minlength="6"></div>
+    <div class="field"><label>Confirmar nova senha</label><input type="password" name="confirmar" required minlength="6"></div>
+    <button type="submit" class="btn-primary full">Alterar senha</button>
+  </form>
+</div>
+</body>
+</html>

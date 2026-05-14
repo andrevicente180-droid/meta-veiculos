@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Meta Veículos</title>
+<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+<header class="admin-header">
+  <a href="/admin" class="logo">META <span>VEÍCULOS</span> <small style="font-family:'Inter',sans-serif;font-size:.7rem;color:#666;letter-spacing:1px;text-transform:uppercase;margin-left:.5rem">Admin</small></a>
+  <nav class="admin-nav">
+    <a href="/admin/novo">+ Novo Veículo</a>
+    <a href="/admin/senha">Senha</a>
+    <a href="/" target="_blank">Ver Site</a>
+    <a href="/admin/logout">Sair</a>
+  </nav>
+</header>
+<div class="admin-container">
+  <% if(msg){ %><div class="alert-ok"><%= msg %></div><% } %>
+  <div class="stat-cards">
+    <div class="stat-card"><span class="stat-num"><%= stats.total %></span><span class="stat-label">Disponíveis</span></div>
+    <div class="stat-card"><span class="stat-num"><%= stats.vendidos %></span><span class="stat-label">Vendidos</span></div>
+    <div class="stat-card"><span class="stat-num"><%= stats.destaques %></span><span class="stat-label">Destaques</span></div>
+  </div>
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead><tr><th>Veículo</th><th>Ano</th><th>Preço</th><th>KM</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody>
+        <% veiculos.forEach(v => { %>
+        <tr class="<%= v.vendido?'vendido-row':'' %>">
+          <td><strong><%= v.marca %> <%= v.modelo %></strong><% if(v.destaque&&!v.vendido){%> <span style="color:#c9a84c">★</span><%}%></td>
+          <td><%= v.ano %></td>
+          <td>R$ <%= v.preco.toLocaleString('pt-BR',{minimumFractionDigits:0}) %></td>
+          <td><%= v.km.toLocaleString('pt-BR') %></td>
+          <td><span class="status <%= v.vendido?'vendido':'disponivel' %>"><%= v.vendido?'Vendido':'Disponível' %></span></td>
+          <td class="actions">
+            <a href="/veiculo/<%= v.id %>" target="_blank" class="btn-sm">Ver</a>
+            <a href="/admin/editar/<%= v.id %>" class="btn-sm btn-edit">Editar</a>
+            <form method="POST" action="/admin/excluir/<%= v.id %>" style="display:inline" onsubmit="return confirm('Excluir este veículo?')">
+              <button type="submit" class="btn-sm btn-del">Excluir</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

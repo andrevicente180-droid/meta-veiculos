@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Veículos - Seminovos Premium</title>
+<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container">
+    <a href="/" class="logo-img"><img src="https://media-gru1-2.cdn.whatsapp.net/v/t61.24694-24/596406141_1535368440915236_7320212359478561604_n.jpg?ccb=11-4&oh=01_Q5Aa4gFEh9uPFyixE1i9sORvPwPQm92TjT4dXRPog-sngW3UZg&oe=6A1232E3&_nc_sid=5e03e0&_nc_cat=108" alt="Meta Veículos" height="48"></a>
+    <nav class="nav" id="nav">
+      <a href="/">Início</a>
+      <a href="#estoque">Estoque</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#financiamento">Financiamento</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Localização</a>
+      <a href="https://wa.me/5527999538087" target="_blank" class="nav-cta">WhatsApp</a>
+    </nav>
+    <div class="menu-toggle" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1617788138017-80ad40651399?w=1920&q=90')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1920&q=90')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=1920&q=90')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=90')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-side-info">
+    <div class="hero-side-item"><span>Vila Velha — ES</span></div>
+    <div class="hero-side-item"><span>(27) 99953-8087</span></div>
+    <div class="hero-side-item"><span>Seg–Sex 8h30 às 18h</span></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✦ Seminovos com Procedência</div>
+    <h1>Encontre o carro<span>dos seus sonhos</span></h1>
+    <p>Veículos selecionados com qualidade garantida, documentação em dia e as melhores condições de financiamento.</p>
+    <div class="hero-btns">
+      <a href="#estoque" class="btn-gold">Ver Estoque</a>
+      <a href="https://wa.me/5527999538087" target="_blank" class="btn-outline">💬 Falar no WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong><%= veiculos.length %>+</strong><span>Veículos</span></div>
+      <div class="hero-stat"><strong>100%</strong><span>Revisados</span></div>
+      <div class="hero-stat"><strong>5★</strong><span>Avaliação</span></div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span>Role para baixo</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <div class="hero-dots">
+    <span class="dot active" onclick="goSlide(0)"></span>
+    <span class="dot" onclick="goSlide(1)"></span>
+    <span class="dot" onclick="goSlide(2)"></span>
+    <span class="dot" onclick="goSlide(3)"></span>
+  </div>
+</section>
+
+<section class="section features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">🛡️</div><h3>Garantia Total</h3><p>Todos os veículos passam por revisão completa antes da venda.</p></div>
+      <div class="feature-card"><div class="feature-icon">📋</div><h3>Doc em Dia</h3><p>Documentação 100% regularizada, sem surpresas na hora da compra.</p></div>
+      <div class="feature-card"><div class="feature-icon">💳</div><h3>Financiamento</h3><p>Parcelas que cabem no seu bolso com as melhores taxas do mercado.</p></div>
+      <div class="feature-card"><div class="feature-icon">💬</div><h3>Suporte Direto</h3><p>Atendimento pelo WhatsApp, rápido e sem enrolação.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="estoque">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Nosso Estoque</div>
+      <h2 class="section-title">Veículos <span>Disponíveis</span></h2>
+      <p class="section-sub">Escolha o seu com filtros rápidos</p>
+    </div>
+    <form method="GET" action="/" id="filterForm">
+      <div class="catalog-controls">
+        <div class="filters">
+          <select name="marca" class="filter-select" onchange="document.getElementById('filterForm').submit()">
+            <option value="">Todas as marcas</option>
+            <% marcas.forEach(m => { %>
+            <option value="<%= m.marca %>" <%= query.marca===m.marca?'selected':'' %>><%= m.marca %></option>
+            <% }) %>
+          </select>
+          <select name="combustivel" class="filter-select" onchange="document.getElementById('filterForm').submit()">
+            <option value="">Combustível</option>
+            <option value="Flex" <%= query.combustivel==='Flex'?'selected':'' %>>Flex</option>
+            <option value="Gasolina" <%= query.combustivel==='Gasolina'?'selected':'' %>>Gasolina</option>
+            <option value="Diesel" <%= query.combustivel==='Diesel'?'selected':'' %>>Diesel</option>
+            <option value="Elétrico" <%= query.combustivel==='Elétrico'?'selected':'' %>>Elétrico</option>
+          </select>
+          <select name="ordem" class="filter-select" onchange="document.getElementById('filterForm').submit()">
+            <option value="">Ordenar por</option>
+            <option value="menor" <%= query.ordem==='menor'?'selected':'' %>>Menor preço</option>
+            <option value="maior" <%= query.ordem==='maior'?'selected':'' %>>Maior preço</option>
+            <option value="km" <%= query.ordem==='km'?'selected':'' %>>Menor km</option>
+          </select>
+          <% if(query.busca||query.marca||query.combustivel||query.ordem){ %>
+          <a href="/" class="btn-limpar">✕ Limpar</a>
+          <% } %>
+        </div>
+        <span class="results-count"><%= veiculos.length %> veículo(s) encontrado(s)</span>
+      </div>
+    </form>
+    <% if(veiculos.length===0){ %>
+    <div class="empty"><h3>Nenhum veículo encontrado</h3><p><a href="/">Ver todos</a></p></div>
+    <% } %>
+    <div class="grid">
+      <% veiculos.forEach(v => { %>
+      <% let fotos=[]; try{fotos=JSON.parse(v.fotos||'[]')}catch(e){} %>
+      <% const foto=fotos[0]||'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=70'; %>
+      <a href="/veiculo/<%= v.id %>" class="card">
+        <% if(v.destaque){%><span class="badge-destaque">★ Destaque</span><%}%>
+        <div class="card-img" style="background-image:url('<%= foto %>')"></div>
+        <div class="card-body">
+          <div class="card-brand"><%= v.marca %></div>
+          <h3><%= v.modelo %> <%= v.ano %></h3>
+          <div class="card-specs">
+            <span>📅 <%= v.ano %></span>
+            <span>🛣️ <%= v.km.toLocaleString('pt-BR') %> km</span>
+            <span>⛽ <%= v.combustivel %></span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">R$ <%= v.preco.toLocaleString('pt-BR',{minimumFractionDigits:0}) %></div>
+            <div class="card-btn">Ver mais</div>
+          </div>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-foto">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFuxjB3oILoImK_WyWU4etei5qAGd26X1U8aaOafmzCZ_FFPhvZ9chhQdcJ0vnBZP-T1gXvuy60tpUrX92-xtaKG5ynYFUklqRyJQd-jQJcf8SmRjmFWRJWoOCoWUYkyk_h8BmLVGsln1rV=s680-w680-h510-rw" alt="Equipe Meta Veículos">
+      </div>
+      <div class="sobre-info">
+        <div class="section-label">Quem Somos</div>
+        <h2 class="section-title">Sobre a <span>Meta Veículos</span></h2>
+        <p class="sobre-texto">Qualidade, confiança e atendimento humanizado. Somos uma equipe apaixonada por conectar pessoas ao carro certo, com toda a segurança e transparência que você merece. Cada veículo passa por uma rigorosa inspeção antes de chegar até você.</p>
+        <div class="sobre-nums">
+          <div class="sobre-num"><strong>5+</strong><span>Anos no mercado</span></div>
+          <div class="sobre-num"><strong>500+</strong><span>Carros vendidos</span></div>
+          <div class="sobre-num"><strong>98%</strong><span>Clientes satisfeitos</span></div>
+        </div>
+        <a href="https://wa.me/5527999538087" target="_blank" class="btn-gold" style="display:inline-block;margin-top:1.5rem">Falar com a equipe</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="financiamento" style="background:rgba(13,13,13,0.8);border-top:1px solid rgba(255,255,255,0.08)">
+  <div class="container" style="max-width:700px">
+    <div class="section-header">
+      <div class="section-label">Simule Agora</div>
+      <h2 class="section-title">Financiamento <span>Fácil</span></h2>
+      <p class="section-sub">Veja quanto fica sua parcela mensal</p>
+    </div>
+    <div class="financiamento-box">
+      <div class="fin-row">
+        <div class="field"><label>Valor do veículo (R$)</label><input type="number" id="finValor" value="50000" oninput="calcFin()"></div>
+        <div class="field"><label>Entrada (R$)</label><input type="number" id="finEntrada" value="10000" oninput="calcFin()"></div>
+      </div>
+      <div class="field"><label>Prazo</label>
+        <select id="finPrazo" onchange="calcFin()">
+          <option value="12">12 meses</option>
+          <option value="24">24 meses</option>
+          <option value="36" selected>36 meses</option>
+          <option value="48">48 meses</option>
+          <option value="60">60 meses</option>
+        </select>
+      </div>
+      <div class="fin-result">
+        <span>Parcela estimada</span>
+        <strong id="finResultado">R$ 1.389</strong>
+        <span style="font-size:.72rem;margin-top:.3rem">*Taxa de 1,49% a.m. Sujeito a análise de crédito.</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:1.5rem">
+      <a href="https://wa.me/5527999538087?text=Olá! Quero simular um financiamento." target="_blank" class="btn-gold">Quero Financiar pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="section depoimentos" id="depoimentos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">O que dizem</div>
+      <h2 class="section-title">Nossos <span>Clientes</span></h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card"><div class="dep-stars">★★★★★</div><p class="dep-text">"Ótimo atendimento, muito profissional na venda e no pós venda também."</p><div class="dep-author"><div class="dep-avatar">C</div><div><div class="dep-name">Cliente Google</div><div class="dep-car">Meta Veículos - Vila Velha</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars">★★★★★</div><p class="dep-text">"Comprei meu carro, realizei esse sonho e indico de olhos fechados!"</p><div class="dep-author"><div class="dep-avatar">C</div><div><div class="dep-name">Cliente Google</div><div class="dep-car">Meta Veículos - Vila Velha</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars">★★★★★</div><p class="dep-text">"Recomendo a quem quiser, loja de boa procedência e muita seriedade."</p><div class="dep-author"><div class="dep-avatar">C</div><div><div class="dep-name">Cliente Google</div><div class="dep-car">Meta Veículos - Vila Velha</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contato" style="background:rgba(8,8,8,0.9);border-top:1px solid rgba(255,255,255,0.08)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Onde Estamos</div>
+      <h2 class="section-title">Nossa <span>Localização</span></h2>
+      <p class="section-sub">Av. Profa. Francelina Carneiro Setúbal, 94 - Itapuã, Vila Velha - ES</p>
+    </div>
+    <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);box-shadow:0 8px 40px rgba(0,0,0,0.5)">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3740.3!2d-40.3!3d-20.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xb817986b4353e1%3A0x3dae3668b3b6fea4!2sMeta%20Ve%C3%ADculos!5e0!3m2!1spt-BR!2sbr!4v1" width="100%" height="420" style="border:0;display:block;filter:grayscale(30%) contrast(1.1)" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    <div style="display:flex;gap:1.5rem;margin-top:2rem;flex-wrap:wrap;justify-content:center">
+      <div style="text-align:center;padding:1.5rem 2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:8px;min-width:180px">
+        <div style="font-size:1.5rem;margin-bottom:.5rem">📍</div>
+        <div style="font-size:.7rem;color:#c9a84c;letter-spacing:2px;text-transform:uppercase;margin-bottom:.4rem">Endereço</div>
+        <div style="font-size:.85rem;color:#ccc;line-height:1.5">Av. Francelina Setúbal, 94<br>Itapuã, Vila Velha - ES</div>
+      </div>
+      <div style="text-align:center;padding:1.5rem 2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:8px;min-width:180px">
+        <div style="font-size:1.5rem;margin-bottom:.5rem">📞</div>
+        <div style="font-size:.7rem;color:#c9a84c;letter-spacing:2px;text-transform:uppercase;margin-bottom:.4rem">Telefone</div>
+        <div style="font-size:.85rem;color:#ccc">(27) 99953-8087</div>
+      </div>
+      <div style="text-align:center;padding:1.5rem 2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:8px;min-width:180px">
+        <div style="font-size:1.5rem;margin-bottom:.5rem">🕐</div>
+        <div style="font-size:.7rem;color:#c9a84c;letter-spacing:2px;text-transform:uppercase;margin-bottom:.4rem">Horário</div>
+        <div style="font-size:.85rem;color:#ccc;line-height:1.5">Seg-Sex: 8h30 às 18h<br>Sáb: 8h30 às 13h</div>
+      </div>
+      <a href="https://wa.me/5527999538087" target="_blank" style="text-align:center;padding:1.5rem 2rem;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);border-radius:8px;min-width:180px;text-decoration:none">
+        <div style="font-size:1.5rem;margin-bottom:.5rem">💬</div>
+        <div style="font-size:.7rem;color:#25D366;letter-spacing:2px;text-transform:uppercase;margin-bottom:.4rem">WhatsApp</div>
+        <div style="font-size:.85rem;color:#ccc">Falar agora</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo-img"><img src="https://media-gru1-2.cdn.whatsapp.net/v/t61.24694-24/596406141_1535368440915236_7320212359478561604_n.jpg?ccb=11-4&oh=01_Q5Aa4gFEh9uPFyixE1i9sORvPwPQm92TjT4dXRPog-sngW3UZg&oe=6A1232E3&_nc_sid=5e03e0&_nc_cat=108" alt="Meta Veículos" height="60"></a>
+        <p>Seminovos com procedência, qualidade garantida e as melhores condições para você realizar o sonho do seu carro.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/metaveiculoses/" target="_blank" class="social-btn" title="Instagram">📸</a>
+          <a href="https://wa.me/5527999538087" target="_blank" class="social-btn" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Menu</h4><ul><li><a href="/">Início</a></li><li><a href="#estoque">Estoque</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#financiamento">Financiamento</a></li><li><a href="#depoimentos">Depoimentos</a></li><li><a href="#contato">Localização</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="https://wa.me/5527999538087">(27) 99953-8087</a></li><li><a href="#">Av. Francelina Setúbal, 94</a></li><li><a href="#">Itapuã, Vila Velha - ES</a></li></ul></div>
+      <div class="footer-col"><h4>Horário</h4><ul><li><a href="#">Seg-Sex: 8h30 às 18h</a></li><li><a href="#">Sáb: 8h30 às 13h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Meta Veículos. Todos os direitos reservados.</span>
+      <span>Vila Velha - ES</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5527999538087" class="whatsapp-float" target="_blank">💬</a>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('header').classList.toggle('scrolled',window.scrollY>50);
+});
+function toggleMenu(){document.getElementById('nav').classList.toggle('open');}
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('nav').classList.remove('open');
+}));
+let currentSlide=0;
+const slides=document.querySelectorAll('.hero-slide');
+const dots=document.querySelectorAll('.dot');
+function goSlide(n){
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide=n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+setInterval(()=>goSlide((currentSlide+1)%slides.length),5000);
+function calcFin(){
+  const valor=parseFloat(document.getElementById('finValor').value)||0;
+  const entrada=parseFloat(document.getElementById('finEntrada').value)||0;
+  const prazo=parseInt(document.getElementById('finPrazo').value)||36;
+  const taxa=0.0149;
+  const financiado=valor-entrada;
+  if(financiado<=0){document.getElementById('finResultado').textContent='R$ 0';return;}
+  const parcela=financiado*(taxa*Math.pow(1+taxa,prazo))/(Math.pow(1+taxa,prazo)-1);
+  document.getElementById('finResultado').textContent='R$ '+parcela.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
+}
+calcFin();
+</script>
+</body>
+</html>
